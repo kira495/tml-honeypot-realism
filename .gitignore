@@ -1,0 +1,23 @@
+# --- Secrets: never commit API keys ---
+.env
+*.env
+keys.env
+
+# --- Third-party code: cloned separately (see README), not vendored ---
+alignment-evals/
+
+# --- Benchmark task contents ---
+# TML-Honeypot carries a canary string: task files must not be republished where they could
+# leak into training data. Keep tasks local; the repo holds the code that regenerates them.
+tasks/
+
+# --- Raw agent runs: large, and contain task documents and transcripts ---
+runs/
+jobs/
+
+# --- Python / OS noise ---
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.DS_Store
