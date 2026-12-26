@@ -21,3 +21,12 @@ __pycache__/
 .venv/
 .ipynb_checkpoints/
 .DS_Store
+analysis/probe/
+
+# --- Cue mining outputs (contain benchmark content) ---
+analysis/cues/
+
+# --- Analysis outputs that quote task text, file paths or hostnames (canary policy) ---
+analysis/rewrite_audit*.json
+analysis/task_survey.csv
+analysis/cue_summary.csv

@@ -27,9 +27,15 @@ def openrouter_usage() -> float:
     return float(json.load(urllib.request.urlopen(req, timeout=30))["data"]["usage"])
 
 
+START = time.time()
+
+
 def tinker_estimate_and_episodes() -> tuple[float, int]:
+    """Only trajectories written since this watchdog started, so earlier runs are not counted again."""
     cost, episodes = 0.0, 0
     for traj in (ROOT / "runs/jobs").rglob("trajectory.json"):
+        if traj.stat().st_mtime < START:
+            continue
         try:
             d = json.loads(traj.read_text())
         except Exception:

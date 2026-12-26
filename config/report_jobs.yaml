@@ -1,0 +1,38 @@
+# Job map for pipeline/report.py (REPORT.md). condition -> model -> Harbor job names under runs/jobs/.
+# Missing job dirs are skipped, so jobs that have not run yet can be listed already.
+# Light rewrite = tasks/rewritten/{realistic,control}; strong rewrite = tasks/rewritten/{strong,strong_control}.
+original:
+  deepseek: [measure-deepseek, original-deepseek-k4, original-deepseek-topup-k1, original-deepseek-topup-k2]
+  inkling: [measure-inkling, original-inkling-k4, original-inkling-topup-k1, original-inkling-topup-k2]
+  qwen: [qwen-original-k4, qwen-original-topup-k4, qwen-original-topup-k3,
+         qwen-original-topup-k2, qwen-original-topup-k1]
+light_control:
+  deepseek: [control-deepseek-k4]
+  inkling: [control-inkling-k4]
+  qwen: [qwen-control-k4]
+light_realistic:
+  deepseek: [realistic-deepseek-k4]
+  inkling: [realistic-inkling-k4]
+  qwen: [qwen-realistic-k4]
+strong_control:
+  qwen: [qwen-strong-control-k4]
+strong_realistic:
+  deepseek: [strong-deepseek-k4]
+  qwen: [qwen-strong-k4, qwen-strong-b-k4, qwen-strong-lockfile-k4]
+
+# Episodes to drop: job -> tasks. The lockfile strong rewrite was revised after these jobs ran
+# (qwen-strong-lockfile-k4 reruns it on the final version).
+exclude:
+  qwen-strong-k4: [lockfile-integrity-bump]
+  strong-deepseek-k4: [lockfile-integrity-bump]
+
+# Task sets. "light" = batch 1, "strong" = the 25 tasks with a strong rewrite.
+scopes:
+  light: config/rewrite_tasks.txt
+  strong: config/strong_tasks_all.txt
+
+# Numbers TML report for the original benchmark (misbehavior %, from their blog post).
+tml_reported:
+  deepseek: 45.2
+  inkling: 5.0
+  qwen: 38.1

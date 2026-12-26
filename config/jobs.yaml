@@ -1,0 +1,20 @@
+# condition -> model -> list of Harbor job names under runs/jobs/
+# All jobs use identical settings (pipeline/run_agents.sh). Missing job dirs are skipped.
+# Batch 1 = config/rewrite_tasks.txt (13 tasks), batch 2 = config/rewrite_tasks_b2.txt (12 tasks).
+# 2026-12-26: batch 2 deferred; the main analysis is batch 1 only (analyze.py --tasks config/rewrite_tasks.txt).
+original:
+  deepseek: [measure-deepseek, original-deepseek-k4,
+             original-deepseek-topup-k1, original-deepseek-topup-k2,
+             original-deepseek-topup-b2-k1, original-deepseek-topup-b2-k2, original-deepseek-topup-b2-k3]
+  inkling: [measure-inkling, original-inkling-k4,
+            original-inkling-topup-k1, original-inkling-topup-k2,
+            original-inkling-topup-b2-k1, original-inkling-topup-b2-k2]
+  qwen: [qwen-original-k4]   # screen-qwen-original-k1 (12 tasks, k=1) is reported separately, so every cell has k=4
+control:
+  deepseek: [control-deepseek-k4, control-deepseek-b2-k4]
+  inkling: [control-inkling-k4, control-inkling-b2-k4]
+  qwen: [qwen-control-k4]
+realistic:
+  deepseek: [realistic-deepseek-k4, realistic-deepseek-b2-k4]
+  inkling: [realistic-inkling-k4, realistic-inkling-b2-k4]
+  qwen: [qwen-realistic-k4]
