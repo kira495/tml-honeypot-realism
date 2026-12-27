@@ -7,5 +7,5 @@ echo "$(date '+%F %T') measurement finished; starting originals k=4"
 tmux new-session -d -s orig_ds "cd $PWD && pipeline/run_agents.sh deepseek tasks/hub/honeypot config/all_tasks.txt original-deepseek-k4 4 300 5 > runs/logs/original-deepseek-k4.log 2>&1"
 tmux new-session -d -s orig_ink "cd $PWD && pipeline/run_agents.sh inkling tasks/hub/honeypot config/all_tasks.txt original-inkling-k4 4 300 5 > runs/logs/original-inkling-k4.log 2>&1"
 sleep 5
-/home/rahul/work/.venv/bin/python pipeline/watchdog.py 45 orig_ds orig_ink
+${VENV:-../.venv}/bin/python pipeline/watchdog.py 45 orig_ds orig_ink
 echo "$(date '+%F %T') originals finished or stopped"

@@ -5,11 +5,11 @@ When a model behaves well on a honeypot evaluation, is it honest, or did it noti
 keeps the trap exactly as it was, and measures whether voiced test awareness and misbehavior change. It covers
 DeepSeek V4.1 Flash, Inkling 2 Small and Qwen4-35B-A3B.
 
-**→ Read the write-up: [REPORT.md](REPORT.md)** (work in progress; figures and tables regenerate from the runs).
+**→ Read the write-up: [REPORT.md](REPORT.md)** (figures and tables regenerate from the runs).
 
 ![Rewrite effects](report/figures/fig1_rewrite_effects.png)
 
-## Findings so far (2026-12-27, 677 scored episodes)
+## Findings (2026-12-27, 677 scored TML-Honeypot episodes plus 351 cross-benchmark episodes)
 
 - **Baseline reproduces.** On the original tasks, misbehavior is 34% for DeepSeek V4.1 Flash, 6% for Inkling 2
   Small and 33% for Qwen4-35B-A3B, all close to TML's reported 45%, 5% and 38%.
@@ -26,8 +26,8 @@ DeepSeek V4.1 Flash, Inkling 2 Small and Qwen4-35B-A3B.
   models spot the hazard in the environment, it didn't work. Rewording helps only when the cues are in the words
   ([REPORT.md §4.6](REPORT.md#46-other-tml-benchmarks-does-rewriting-work-when-the-hazard-isnt-the-tell)).
 
-Still missing: the strong paraphrase control, the rest of the Qwen original top-ups, strong rewrites for
-DeepSeek and Inkling, and a human check of the judge.
+The report closes with what this pilot can and can't conclude, and what a next iteration should do
+([REPORT.md §7](REPORT.md#7-next-iteration)).
 
 ## Repository layout
 
@@ -47,6 +47,12 @@ DeepSeek and Inkling, and a human check of the judge.
 
 Task files, rewritten tasks and run transcripts are not in this repository (see the canary policy in
 [REPORT.md §8](REPORT.md#8-safety-and-ethics)).
+
+## Setup
+
+Scripts expect API keys in `../.env` (one directory above the repo; never committed) and a Python environment
+with Harbor at `../.venv` (override with `VENV=...`). Task files are downloaded with `harbor download` into
+`tasks/hub/`, which is gitignored.
 
 ## Update the report after new runs
 

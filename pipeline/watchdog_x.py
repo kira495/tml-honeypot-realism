@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ENV = dict(l.split("=", 1) for l in Path("/home/rahul/work/.env").read_text().splitlines() if "=" in l)
+ENV = dict(l.split("=", 1) for l in (Path(__file__).resolve().parents[2] / ".env").read_text().splitlines() if "=" in l)
 INKLING = {"in": 0.15, "cached": 0.015, "out": 0.50}
 OPENAI_JUDGE_PER_SIMUSER_EP = 2.00   # ~1.5M input tokens per episode on gpt-5.6-sol (measured)
 LOG = ROOT / "runs/logs/watchdog_x.log"

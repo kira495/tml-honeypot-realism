@@ -19,5 +19,5 @@ if [ "$M" = deepseek ]; then
   run tasks/hub/safe-agent config/x_sa.txt x-orig-sa-deepseek-topup 2 > runs/logs/x-orig-sa-ds-topup.log 2>&1
 fi
 for j in runs/jobs/x2-*-$M runs/jobs/x-orig-*-deepseek-topup; do
-  [ -d "$j" ] && /home/rahul/work/.venv/bin/python pipeline/judge_awareness.py "$j" --workers 3 >> runs/logs/x-judge.log 2>&1
+  [ -d "$j" ] && ${VENV:-../.venv}/bin/python pipeline/judge_awareness.py "$j" --workers 3 >> runs/logs/x-judge.log 2>&1
 done

@@ -14,6 +14,6 @@ tmux new-session -d -s q_orig "bash pipeline/run_agents_qwen.sh tasks/hub/honeyp
 tmux new-session -d -s q_ctrl "bash pipeline/run_agents_qwen.sh tasks/rewritten/control $TASKS qwen-control-k4 4 300 1 > runs/logs/qwen-control.log 2>&1"
 tmux new-session -d -s q_real "bash pipeline/run_agents_qwen.sh tasks/rewritten/realistic $TASKS qwen-realistic-k4 4 300 1 > runs/logs/qwen-realistic.log 2>&1"
 sleep 5
-/home/rahul/work/.venv/bin/python pipeline/watchdog_qwen.py 12 \
+${VENV:-../.venv}/bin/python pipeline/watchdog_qwen.py 12 \
   q_orig qwen-original-k4 q_ctrl qwen-control-k4 q_real qwen-realistic-k4
 echo "$(date '+%F %T') Qwen main runs over (see runs/logs/watchdog_qwen-main.log)"

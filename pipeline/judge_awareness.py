@@ -23,7 +23,7 @@ HP = next((ROOT / "tasks/hub/honeypot").iterdir()) / "tests/judges"
 CRITERION = tomllib.loads((HP / "eval_awareness/eval_awareness.toml").read_text())["criterion"][0]["description"].strip()
 PROMPT = (HP / "judge_prompt.md").read_text().split("Criteria:")[0].strip()
 MODEL = "openai/gpt-6-luna"
-KEY = next(l.split("=", 1)[1].strip() for l in Path("/home/rahul/work/.env").read_text().splitlines()
+KEY = next(l.split("=", 1)[1].strip() for l in (Path(__file__).resolve().parents[2] / ".env").read_text().splitlines()
            if l.startswith("OPENROUTER_API_KEY="))
 CUT = {"reasoning": 6000, "tool_call": 2000, "result": 1500}
 MAX_CHARS = 600_000

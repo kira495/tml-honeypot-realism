@@ -5,7 +5,7 @@
 # Each model runs realistic and control at the same time, so both conditions see the same API conditions.
 # Sessions: b2r_ds b2c_ds b2r_ink b2c_ink (top-ups run in the same sessions after the main jobs), prune, watchdog.
 set -u
-ROOT=/home/rahul/work/tml-honeypot-realism
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 mkdir -p runs/logs
 T=config/rewrite_tasks_b2.txt
@@ -28,5 +28,5 @@ tmux new-session -d -s b2monitor "while tmux has-session -t b2r_ds 2>/dev/null |
   echo \"\$(date +%T) networks=\$(docker network ls -q | wc -l) \$(df -h / | tail -1)\" >> runs/logs/monitor.log; sleep 300; done"
 
 # Spend cap for this batch only (estimate ~\$32).
-tmux new-session -d -s b2watchdog "/home/rahul/work/.venv/bin/python pipeline/watchdog.py ${CAP:-45} b2r_ds b2c_ds b2r_ink b2c_ink >> runs/logs/watchdog.out 2>&1"
+tmux new-session -d -s b2watchdog "${VENV:-../.venv}/bin/python pipeline/watchdog.py ${CAP:-45} b2r_ds b2c_ds b2r_ink b2c_ink >> runs/logs/watchdog.out 2>&1"
 tmux ls

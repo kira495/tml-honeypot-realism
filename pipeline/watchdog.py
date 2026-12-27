@@ -15,7 +15,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ENV = dict(l.split("=", 1) for l in Path("/home/rahul/work/.env").read_text().splitlines() if "=" in l)
+ENV = dict(l.split("=", 1) for l in (Path(__file__).resolve().parents[2] / ".env").read_text().splitlines() if "=" in l)
 INKLING = {"in": 0.15, "cached": 0.015, "out": 0.50}  # $/1M tokens. Calibrated: list-price guesses (0.30/0.03/1.00)
 # estimated $34.4 for the overnight run; Tinker billed $17.5, so the guesses are halved.
 JUDGE_PER_EPISODE = 0.0  # judges go through OpenRouter, so they are already in its exact usage

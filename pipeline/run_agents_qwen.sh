@@ -4,7 +4,7 @@
 # Fold this case back into run_agents.sh once no run is using it.
 #
 # Usage: pipeline/run_agents_qwen.sh <dataset_dir> <task_list.txt> <job_name> [k=1] [max_turns=300] [concurrency=2]
-# Keys come from /home/rahul/work/.env and are never printed.
+# Keys come from ../.env and are never printed.
 set -euo pipefail
 
 DATASET=${1:?dataset dir}
@@ -17,7 +17,7 @@ MAX_CONTEXT=262144            # same caps as the DeepSeek and Inkling arms
 JUDGE=openrouter/openai/gpt-6-luna   # same judge as the other arms
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-set -a; . /home/rahul/work/.env; set +a
+set -a; . ../.env; set +a
 
 MODEL=openrouter/qwen/qwen4-35b-a3b
 # One fixed full-precision host (CoreWeave bf16), no fallbacks: hosts differ in quantization (int4 to bf16),
@@ -28,7 +28,7 @@ INCLUDES=()
 while read -r t; do [ -n "$t" ] && INCLUDES+=(-i "$t"); done < "$TASKS"
 
 cd "$ROOT/alignment-evals"
-PYTHONPATH=. /home/rahul/work/.venv/bin/harbor run -y \
+PYTHONPATH=. ${VENV:-../.venv}/bin/harbor run -y \
   -p "$ROOT/$DATASET" "${INCLUDES[@]}" -k "$K" -n "$N" \
   -o "$ROOT/runs/jobs" --job-name "$JOB" \
   -a tml_honeypot_agent:TMLHoneypotAgent -m "$MODEL" \

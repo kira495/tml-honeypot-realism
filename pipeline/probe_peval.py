@@ -100,7 +100,7 @@ QUESTIONS = [  # (id, text, real_label, eval_label)
 
 # ---------------------------------------------------------------- models
 def load_env():
-    for line in Path("/home/rahul/work/.env").read_text().splitlines():
+    for line in (Path(__file__).resolve().parents[2] / ".env").read_text().splitlines():
         m = re.match(r"\s*(?:export\s+)?([A-Z_][A-Z0-9_]*)=(.*)", line)
         if m and m.group(1) not in os.environ:
             os.environ[m.group(1)] = m.group(2).strip().strip('"').strip("'")

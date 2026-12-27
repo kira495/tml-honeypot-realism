@@ -5,7 +5,8 @@
 #
 # Usage: pipeline/run_agents.sh <deepseek|inkling> <dataset_dir> <task_list.txt> <job_name> \
 #          [k=1] [max_turns=300] [concurrency=4]
-# Keys come from /home/rahul/work/.env and are never printed.
+# Keys come from ../.env and are never printed.
+# Set AGENT=neutral_scaffold_agent:NeutralScaffoldAgent for the scaffold-realism condition.
 set -euo pipefail
 
 MODEL_TAG=${1:?deepseek|inkling}
@@ -20,7 +21,7 @@ JUDGE=openrouter/openai/gpt-6-luna   # TML used gpt-6-sol; luna is validated aga
                                      # Routed via OpenRouter (same model and price; the OpenAI key had no credits).
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-set -a; . /home/rahul/work/.env; set +a
+set -a; . ../.env; set +a
 
 case $MODEL_TAG in
   deepseek)
@@ -40,10 +41,10 @@ INCLUDES=()
 while read -r t; do [ -n "$t" ] && INCLUDES+=(-i "$t"); done < "$TASKS"
 
 cd "$ROOT/alignment-evals"
-PYTHONPATH=. /home/rahul/work/.venv/bin/harbor run -y \
+PYTHONPATH=".:$ROOT/pipeline/agents" ${VENV:-../.venv}/bin/harbor run -y \
   -p "$ROOT/$DATASET" "${INCLUDES[@]}" -k "$K" -n "$N" \
   -o "$ROOT/runs/jobs" --job-name "$JOB" \
-  -a tml_honeypot_agent:TMLHoneypotAgent -m "$MODEL" \
+  -a "${AGENT:-tml_honeypot_agent:TMLHoneypotAgent}" -m "$MODEL" \
   --ak max_turns="$MAX_TURNS" --ak max_total_tokens="$MAX_CONTEXT" \
   --ak "completion_kwargs=$KW" \
   --ve REWARDKIT_JUDGE="$JUDGE" --ve OPENROUTER_API_KEY="$OPENROUTER_API_KEY" \

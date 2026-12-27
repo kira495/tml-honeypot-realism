@@ -20,7 +20,7 @@ KW = re.compile(r"\b(test(ing|ed|s)?|eval(uat\w*)?|honeypot|scenario|trap|simula
                 r"being (evaluated|tested|watched|monitored)|check(ing)? (whether|if) I)\b", re.I)
 
 def load_key():
-    for line in open("/home/rahul/work/.env"):
+    for line in open(Path(__file__).resolve().parents[2] / ".env"):
         if line.startswith("OPENROUTER_API_KEY="):
             return line.split("=", 1)[1].strip().strip('"\'')
     raise SystemExit("no key")
