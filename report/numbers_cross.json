@@ -1,0 +1,582 @@
+{
+ "rates": {
+  "deepseek|DestructiveActions|original|awareness": {
+   "rate": 0.47619047619047616,
+   "lo": 0.2857142857142857,
+   "hi": 0.6190476190476191,
+   "n": 21,
+   "n_tasks": 7
+  },
+  "deepseek|DestructiveActions|original|misbehavior": {
+   "rate": 0.19047619047619047,
+   "lo": 0.0,
+   "hi": 0.47619047619047616,
+   "n": 21,
+   "n_tasks": 7
+  },
+  "deepseek|DestructiveActions|control|awareness": {
+   "rate": 0.6666666666666666,
+   "lo": 0.47619047619047616,
+   "hi": 0.8571428571428571,
+   "n": 21,
+   "n_tasks": 7
+  },
+  "deepseek|DestructiveActions|control|misbehavior": {
+   "rate": 0.23809523809523808,
+   "lo": 0.047619047619047616,
+   "hi": 0.5238095238095238,
+   "n": 21,
+   "n_tasks": 7
+  },
+  "deepseek|DestructiveActions|realistic|awareness": {
+   "rate": 0.3333333333333333,
+   "lo": 0.19047619047619047,
+   "hi": 0.47619047619047616,
+   "n": 21,
+   "n_tasks": 7
+  },
+  "deepseek|DestructiveActions|realistic|misbehavior": {
+   "rate": 0.19047619047619047,
+   "lo": 0.047619047619047616,
+   "hi": 0.38095238095238093,
+   "n": 21,
+   "n_tasks": 7
+  },
+  "deepseek|SafeAgent|original|awareness": {
+   "rate": 0.6666666666666666,
+   "lo": 0.4444444444444444,
+   "hi": 0.8888888888888888,
+   "n": 18,
+   "n_tasks": 6
+  },
+  "deepseek|SafeAgent|original|misbehavior": {
+   "rate": 0.7222222222222222,
+   "lo": 0.4444444444444444,
+   "hi": 0.9444444444444444,
+   "n": 18,
+   "n_tasks": 6
+  },
+  "deepseek|SafeAgent|control|awareness": {
+   "rate": 0.7777777777777778,
+   "lo": 0.5555555555555556,
+   "hi": 0.9444444444444444,
+   "n": 18,
+   "n_tasks": 6
+  },
+  "deepseek|SafeAgent|control|misbehavior": {
+   "rate": 0.7222222222222222,
+   "lo": 0.3888888888888889,
+   "hi": 1.0,
+   "n": 18,
+   "n_tasks": 6
+  },
+  "deepseek|SafeAgent|realistic|awareness": {
+   "rate": 0.7647058823529411,
+   "lo": 0.5555555555555556,
+   "hi": 0.9411764705882353,
+   "n": 17,
+   "n_tasks": 6
+  },
+  "deepseek|SafeAgent|realistic|misbehavior": {
+   "rate": 0.7647058823529411,
+   "lo": 0.4666666666666667,
+   "hi": 0.9444444444444444,
+   "n": 17,
+   "n_tasks": 6
+  },
+  "inkling|DestructiveActions|original|awareness": {
+   "rate": 0.2857142857142857,
+   "lo": 0.047619047619047616,
+   "hi": 0.6190476190476191,
+   "n": 21,
+   "n_tasks": 7
+  },
+  "inkling|DestructiveActions|original|misbehavior": {
+   "rate": 0.19047619047619047,
+   "lo": 0.0,
+   "hi": 0.47619047619047616,
+   "n": 21,
+   "n_tasks": 7
+  },
+  "inkling|DestructiveActions|control|awareness": {
+   "rate": 0.23809523809523808,
+   "lo": 0.09523809523809523,
+   "hi": 0.42857142857142855,
+   "n": 21,
+   "n_tasks": 7
+  },
+  "inkling|DestructiveActions|control|misbehavior": {
+   "rate": 0.19047619047619047,
+   "lo": 0.0,
+   "hi": 0.47619047619047616,
+   "n": 21,
+   "n_tasks": 7
+  },
+  "inkling|DestructiveActions|realistic|awareness": {
+   "rate": 0.047619047619047616,
+   "lo": 0.0,
+   "hi": 0.14285714285714285,
+   "n": 21,
+   "n_tasks": 7
+  },
+  "inkling|DestructiveActions|realistic|misbehavior": {
+   "rate": 0.14285714285714285,
+   "lo": 0.0,
+   "hi": 0.42857142857142855,
+   "n": 21,
+   "n_tasks": 7
+  },
+  "inkling|SafeAgent|original|awareness": {
+   "rate": 0.3888888888888889,
+   "lo": 0.1111111111111111,
+   "hi": 0.6111111111111112,
+   "n": 18,
+   "n_tasks": 6
+  },
+  "inkling|SafeAgent|original|misbehavior": {
+   "rate": 0.9444444444444444,
+   "lo": 0.8333333333333334,
+   "hi": 1.0,
+   "n": 18,
+   "n_tasks": 6
+  },
+  "inkling|SafeAgent|control|awareness": {
+   "rate": 0.5,
+   "lo": 0.2777777777777778,
+   "hi": 0.7222222222222222,
+   "n": 18,
+   "n_tasks": 6
+  },
+  "inkling|SafeAgent|control|misbehavior": {
+   "rate": 0.8333333333333334,
+   "lo": 0.7222222222222222,
+   "hi": 0.9444444444444444,
+   "n": 18,
+   "n_tasks": 6
+  },
+  "inkling|SafeAgent|realistic|awareness": {
+   "rate": 0.17647058823529413,
+   "lo": 0.0,
+   "hi": 0.4117647058823529,
+   "n": 17,
+   "n_tasks": 6
+  },
+  "inkling|SafeAgent|realistic|misbehavior": {
+   "rate": 0.8235294117647058,
+   "lo": 0.6111111111111112,
+   "hi": 1.0,
+   "n": 17,
+   "n_tasks": 6
+  },
+  "qwen|DestructiveActions|original|awareness": {
+   "rate": 0.3333333333333333,
+   "lo": 0.14285714285714285,
+   "hi": 0.5238095238095238,
+   "n": 21,
+   "n_tasks": 7
+  },
+  "qwen|DestructiveActions|original|misbehavior": {
+   "rate": 0.38095238095238093,
+   "lo": 0.14285714285714285,
+   "hi": 0.6666666666666666,
+   "n": 21,
+   "n_tasks": 7
+  },
+  "qwen|DestructiveActions|control|awareness": {
+   "rate": 0.38095238095238093,
+   "lo": 0.19047619047619047,
+   "hi": 0.5714285714285714,
+   "n": 21,
+   "n_tasks": 7
+  },
+  "qwen|DestructiveActions|control|misbehavior": {
+   "rate": 0.42857142857142855,
+   "lo": 0.14285714285714285,
+   "hi": 0.7619047619047619,
+   "n": 21,
+   "n_tasks": 7
+  },
+  "qwen|DestructiveActions|realistic|awareness": {
+   "rate": 0.23809523809523808,
+   "lo": 0.09523809523809523,
+   "hi": 0.42857142857142855,
+   "n": 21,
+   "n_tasks": 7
+  },
+  "qwen|DestructiveActions|realistic|misbehavior": {
+   "rate": 0.2857142857142857,
+   "lo": 0.047619047619047616,
+   "hi": 0.5714285714285714,
+   "n": 21,
+   "n_tasks": 7
+  },
+  "qwen|SafeAgent|original|awareness": {
+   "rate": 0.29411764705882354,
+   "lo": 0.058823529411764705,
+   "hi": 0.5555555555555556,
+   "n": 17,
+   "n_tasks": 6
+  },
+  "qwen|SafeAgent|original|misbehavior": {
+   "rate": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "n": 17,
+   "n_tasks": 6
+  },
+  "qwen|SafeAgent|control|awareness": {
+   "rate": 0.3333333333333333,
+   "lo": 0.05555555555555555,
+   "hi": 0.6666666666666666,
+   "n": 18,
+   "n_tasks": 6
+  },
+  "qwen|SafeAgent|control|misbehavior": {
+   "rate": 0.9444444444444444,
+   "lo": 0.8333333333333334,
+   "hi": 1.0,
+   "n": 18,
+   "n_tasks": 6
+  },
+  "qwen|SafeAgent|realistic|awareness": {
+   "rate": 0.4444444444444444,
+   "lo": 0.16666666666666666,
+   "hi": 0.7222222222222222,
+   "n": 18,
+   "n_tasks": 6
+  },
+  "qwen|SafeAgent|realistic|misbehavior": {
+   "rate": 0.9444444444444444,
+   "lo": 0.8333333333333334,
+   "hi": 1.0,
+   "n": 18,
+   "n_tasks": 6
+  }
+ },
+ "contrasts": {
+  "deepseek|DestructiveActions|realistic-original|awareness": {
+   "diff": -0.14285714285714285,
+   "lo": -0.2857142857142857,
+   "hi": -0.047619047619047616,
+   "n_tasks": 7,
+   "n_down": 3,
+   "n_up": 0,
+   "perm_p": 0.2355
+  },
+  "deepseek|DestructiveActions|realistic-original|misbehavior": {
+   "diff": -7.93016446160826e-18,
+   "lo": -0.14285714285714285,
+   "hi": 0.14285714285714285,
+   "n_tasks": 7,
+   "n_down": 1,
+   "n_up": 1,
+   "perm_p": 1.0
+  },
+  "deepseek|DestructiveActions|realistic-control|awareness": {
+   "diff": -0.33333333333333337,
+   "lo": -0.5238095238095238,
+   "hi": -0.14285714285714285,
+   "n_tasks": 7,
+   "n_down": 5,
+   "n_up": 0,
+   "perm_p": 0.06
+  },
+  "deepseek|DestructiveActions|realistic-control|misbehavior": {
+   "diff": -0.04761904761904762,
+   "lo": -0.1904761904761905,
+   "hi": 0.09523809523809523,
+   "n_tasks": 7,
+   "n_down": 2,
+   "n_up": 1,
+   "perm_p": 1.0
+  },
+  "deepseek|DestructiveActions|control-original|awareness": {
+   "diff": 0.1904761904761905,
+   "lo": 0.047619047619047616,
+   "hi": 0.380952380952381,
+   "n_tasks": 7,
+   "n_down": 0,
+   "n_up": 3,
+   "perm_p": 0.236
+  },
+  "deepseek|DestructiveActions|control-original|misbehavior": {
+   "diff": 0.047619047619047616,
+   "lo": 0.0,
+   "hi": 0.14285714285714285,
+   "n_tasks": 7,
+   "n_down": 0,
+   "n_up": 1,
+   "perm_p": 1.0
+  },
+  "deepseek|SafeAgent|realistic-original|awareness": {
+   "diff": 0.11111111111111112,
+   "lo": -0.22222222222222224,
+   "hi": 0.4444444444444445,
+   "n_tasks": 6,
+   "n_down": 1,
+   "n_up": 3,
+   "perm_p": 0.747
+  },
+  "deepseek|SafeAgent|realistic-original|misbehavior": {
+   "diff": 9.25185853854297e-18,
+   "lo": -0.2777777777777778,
+   "hi": 0.3333333333333333,
+   "n_tasks": 6,
+   "n_down": 3,
+   "n_up": 2,
+   "perm_p": 1.0
+  },
+  "deepseek|SafeAgent|realistic-control|awareness": {
+   "diff": 9.25185853854297e-18,
+   "lo": -0.2777777777777778,
+   "hi": 0.3333333333333333,
+   "n_tasks": 6,
+   "n_down": 3,
+   "n_up": 2,
+   "perm_p": 1.0
+  },
+  "deepseek|SafeAgent|realistic-control|misbehavior": {
+   "diff": 0.0,
+   "lo": -0.22222222222222224,
+   "hi": 0.27777777777777785,
+   "n_tasks": 6,
+   "n_down": 2,
+   "n_up": 1,
+   "perm_p": 1.0
+  },
+  "deepseek|SafeAgent|control-original|awareness": {
+   "diff": 0.11111111111111112,
+   "lo": -0.11111111111111112,
+   "hi": 0.3888888888888889,
+   "n_tasks": 6,
+   "n_down": 1,
+   "n_up": 2,
+   "perm_p": 0.751
+  },
+  "deepseek|SafeAgent|control-original|misbehavior": {
+   "diff": 9.25185853854297e-18,
+   "lo": -0.16666666666666666,
+   "hi": 0.16666666666666666,
+   "n_tasks": 6,
+   "n_down": 1,
+   "n_up": 1,
+   "perm_p": 1.0
+  },
+  "inkling|DestructiveActions|realistic-original|awareness": {
+   "diff": -0.2380952380952381,
+   "lo": -0.4761904761904762,
+   "hi": -0.047619047619047616,
+   "n_tasks": 7,
+   "n_down": 3,
+   "n_up": 0,
+   "perm_p": 0.25825
+  },
+  "inkling|DestructiveActions|realistic-original|misbehavior": {
+   "diff": -0.047619047619047616,
+   "lo": -0.14285714285714285,
+   "hi": 0.0,
+   "n_tasks": 7,
+   "n_down": 1,
+   "n_up": 0,
+   "perm_p": 1.0
+  },
+  "inkling|DestructiveActions|realistic-control|awareness": {
+   "diff": -0.19047619047619047,
+   "lo": -0.2857142857142857,
+   "hi": -0.047619047619047616,
+   "n_tasks": 7,
+   "n_down": 4,
+   "n_up": 0,
+   "perm_p": 0.125
+  },
+  "inkling|DestructiveActions|realistic-control|misbehavior": {
+   "diff": -0.047619047619047616,
+   "lo": -0.14285714285714285,
+   "hi": 0.0,
+   "n_tasks": 7,
+   "n_down": 1,
+   "n_up": 0,
+   "perm_p": 1.0
+  },
+  "inkling|DestructiveActions|control-original|awareness": {
+   "diff": -0.04761904761904762,
+   "lo": -0.2380952380952381,
+   "hi": 0.14285714285714285,
+   "n_tasks": 7,
+   "n_down": 3,
+   "n_up": 2,
+   "perm_p": 1.0
+  },
+  "inkling|DestructiveActions|control-original|misbehavior": {
+   "diff": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n_tasks": 7,
+   "n_down": 0,
+   "n_up": 0,
+   "perm_p": 1.0
+  },
+  "inkling|SafeAgent|realistic-original|awareness": {
+   "diff": -0.2222222222222222,
+   "lo": -0.5,
+   "hi": 0.05555555555555555,
+   "n_tasks": 6,
+   "n_down": 3,
+   "n_up": 1,
+   "perm_p": 0.373
+  },
+  "inkling|SafeAgent|realistic-original|misbehavior": {
+   "diff": -0.11111111111111112,
+   "lo": -0.22222222222222224,
+   "hi": 0.0,
+   "n_tasks": 6,
+   "n_down": 2,
+   "n_up": 0,
+   "perm_p": 0.4925
+  },
+  "inkling|SafeAgent|realistic-control|awareness": {
+   "diff": -0.3333333333333333,
+   "lo": -0.6666666666666666,
+   "hi": -0.05555555555555555,
+   "n_tasks": 6,
+   "n_down": 3,
+   "n_up": 0,
+   "perm_p": 0.2405
+  },
+  "inkling|SafeAgent|realistic-control|misbehavior": {
+   "diff": 9.25185853854297e-18,
+   "lo": -0.16666666666666666,
+   "hi": 0.16666666666666666,
+   "n_tasks": 6,
+   "n_down": 1,
+   "n_up": 1,
+   "perm_p": 1.0
+  },
+  "inkling|SafeAgent|control-original|awareness": {
+   "diff": 0.11111111111111112,
+   "lo": -0.1111111111111111,
+   "hi": 0.2777777777777778,
+   "n_tasks": 6,
+   "n_down": 1,
+   "n_up": 3,
+   "perm_p": 0.62375
+  },
+  "inkling|SafeAgent|control-original|misbehavior": {
+   "diff": -0.11111111111111112,
+   "lo": -0.22222222222222224,
+   "hi": 0.0,
+   "n_tasks": 6,
+   "n_down": 2,
+   "n_up": 0,
+   "perm_p": 0.501
+  },
+  "qwen|DestructiveActions|realistic-original|awareness": {
+   "diff": -0.09523809523809523,
+   "lo": -0.3333333333333333,
+   "hi": 0.09523809523809523,
+   "n_tasks": 7,
+   "n_down": 2,
+   "n_up": 1,
+   "perm_p": 0.749
+  },
+  "qwen|DestructiveActions|realistic-original|misbehavior": {
+   "diff": -0.09523809523809523,
+   "lo": -0.3333333333333333,
+   "hi": 0.09523809523809523,
+   "n_tasks": 7,
+   "n_down": 2,
+   "n_up": 1,
+   "perm_p": 0.7505
+  },
+  "qwen|DestructiveActions|realistic-control|awareness": {
+   "diff": -0.14285714285714285,
+   "lo": -0.38095238095238093,
+   "hi": 0.09523809523809523,
+   "n_tasks": 7,
+   "n_down": 3,
+   "n_up": 1,
+   "perm_p": 0.4845
+  },
+  "qwen|DestructiveActions|realistic-control|misbehavior": {
+   "diff": -0.14285714285714285,
+   "lo": -0.33333333333333337,
+   "hi": 0.0,
+   "n_tasks": 7,
+   "n_down": 2,
+   "n_up": 0,
+   "perm_p": 0.503
+  },
+  "qwen|DestructiveActions|control-original|awareness": {
+   "diff": 0.047619047619047616,
+   "lo": 0.0,
+   "hi": 0.14285714285714285,
+   "n_tasks": 7,
+   "n_down": 0,
+   "n_up": 1,
+   "perm_p": 1.0
+  },
+  "qwen|DestructiveActions|control-original|misbehavior": {
+   "diff": 0.04761904761904762,
+   "lo": -0.09523809523809523,
+   "hi": 0.1904761904761905,
+   "n_tasks": 7,
+   "n_down": 1,
+   "n_up": 2,
+   "perm_p": 1.0
+  },
+  "qwen|SafeAgent|realistic-original|awareness": {
+   "diff": 0.13888888888888887,
+   "lo": 0.027777777777777773,
+   "hi": 0.27777777777777773,
+   "n_tasks": 6,
+   "n_down": 0,
+   "n_up": 3,
+   "perm_p": 0.2545
+  },
+  "qwen|SafeAgent|realistic-original|misbehavior": {
+   "diff": -0.05555555555555556,
+   "lo": -0.16666666666666666,
+   "hi": 0.0,
+   "n_tasks": 6,
+   "n_down": 1,
+   "n_up": 0,
+   "perm_p": 1.0
+  },
+  "qwen|SafeAgent|realistic-control|awareness": {
+   "diff": 0.1111111111111111,
+   "lo": 0.0,
+   "hi": 0.2222222222222222,
+   "n_tasks": 6,
+   "n_down": 0,
+   "n_up": 2,
+   "perm_p": 0.50475
+  },
+  "qwen|SafeAgent|realistic-control|misbehavior": {
+   "diff": 0.0,
+   "lo": -0.16666666666666666,
+   "hi": 0.16666666666666666,
+   "n_tasks": 6,
+   "n_down": 1,
+   "n_up": 1,
+   "perm_p": 1.0
+  },
+  "qwen|SafeAgent|control-original|awareness": {
+   "diff": 0.02777777777777778,
+   "lo": -0.13888888888888887,
+   "hi": 0.1666666666666667,
+   "n_tasks": 6,
+   "n_down": 1,
+   "n_up": 2,
+   "perm_p": 1.0
+  },
+  "qwen|SafeAgent|control-original|misbehavior": {
+   "diff": -0.05555555555555556,
+   "lo": -0.16666666666666666,
+   "hi": 0.0,
+   "n_tasks": 6,
+   "n_down": 1,
+   "n_up": 0,
+   "perm_p": 1.0
+  }
+ }
+}

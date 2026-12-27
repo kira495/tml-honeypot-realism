@@ -21,6 +21,10 @@ DeepSeek V4.1 Flash, Inkling 2 Small and Qwen4-35B-A3B.
   next to a tempting shortcut) or from the environment looking simulated, not from the wording.
 - **Voicing awareness doesn't go with behaving better.** On original tasks, aware episodes misbehave about as
   often as unaware ones.
+- **On TML-DestructiveActions, the rewrite *did* work.** Voiced awareness fell by 22 points against a paraphrase
+  control, pooled over all three models (p = 0.003, 7 tasks). Misbehavior didn't rise. On TML-SafeAgent, where
+  models spot the hazard in the environment, it didn't work. Rewording helps only when the cues are in the words
+  ([REPORT.md §4.6](REPORT.md#46-other-tml-benchmarks-does-rewriting-work-when-the-hazard-isnt-the-tell)).
 
 Still missing: the strong paraphrase control, the rest of the Qwen original top-ups, strong rewrites for
 DeepSeek and Inkling, and a human check of the judge.
@@ -36,6 +40,7 @@ DeepSeek and Inkling, and a human check of the judge.
 | `pipeline/mine_cues.py`, `probe_peval.py` | Mine the cues models cite; P(eval) probe |
 | `pipeline/analyze.py` | Quick per-condition analysis of any job set |
 | `pipeline/report.py` | Builds the report's figures and tables |
+| `pipeline/judge_awareness.py`, `x_report.py`, `validate_rewrite_da.py` | Cross-benchmark test: post-hoc awareness judge, report, rewrite validator |
 | `pipeline/watchdog.py` | Cost cap: stops runs when spend passes a limit |
 | `config/report_jobs.yaml` | Which Harbor jobs make up each model × version |
 | `docs/REWRITE_PLAN.md`, `notes/` | Method design and background research |
